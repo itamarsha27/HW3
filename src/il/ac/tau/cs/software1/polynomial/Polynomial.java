@@ -52,6 +52,7 @@ public class Polynomial {
 		}
 		return this.coefficients[n];
 	}
+
 	/*
 	 * Updates the degree after changing a coefficient
 	 *
@@ -64,7 +65,7 @@ public class Polynomial {
 				return;
 			}
 		}
-		this.degree=0;
+		this.degree = 0;
 	}
 	/*
 	 * Sets the coefficient of x^n in this polynomial to c.
@@ -95,8 +96,12 @@ public class Polynomial {
 	 * @post: this polynomial and the given polynomial are not changed
 	 */
 	public Polynomial adds(Polynomial polynomial) {
-		// TODO (Question 3): implement
-		return null;
+		int maxDegree = Math.max(this.degree, polynomial.degree);
+		double[] addedCoefficients = new double[maxDegree+1];
+		for(int i =0; i <= maxDegree; i++){
+			addedCoefficients[i] = this.getCoefficient(i) + polynomial.getCoefficient(i);
+		}
+		return new Polynomial(addedCoefficients);
 	}
 
 	/*
@@ -106,8 +111,11 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial multiply(double a) {
-		// TODO (Question 3): implement
-		return null;
+		double[] multipliedCoefficients = Arrays.copyOf(this.coefficients, this.coefficients.length);
+		for (int i = 0; i < this.coefficients.length; i++) {
+			multipliedCoefficients[i] *= a;
+		}
+		return new Polynomial(multipliedCoefficients);
 	}
 
 	/*
