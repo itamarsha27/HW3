@@ -1,17 +1,21 @@
 package il.ac.tau.cs.software1.polynomial;
 
+import java.util.Arrays;
+
 /*
  * A polynomial with real coefficients: p(x) = a0 + a1*x + a2*x^2 + ... + an*x^n
  */
 public class Polynomial {
 
-	// TODO (Question 1): add the field(s) that represent the polynomial. Use arrays only.
+	private double[] coefficients;
+	private int degree;
 
 	/*
 	 * Creates the zero polynomial: p(x) = 0 for every x.
 	 */
 	public Polynomial() {
-		// TODO (Question 1): implement
+		this.coefficients = new double[1];
+		this.degree = 0;
 	}
 
 	/*
@@ -19,19 +23,26 @@ public class Polynomial {
 	 * coefficients[i] is the coefficient of x^i.
 	 *
 	 * @pre: coefficients != null && coefficients.length >= 1
+	 * 
 	 * @post: later changes to the given array do not change this polynomial
 	 */
 	public Polynomial(double[] coefficients) {
-		// TODO (Question 1): implement
+		this.coefficients = Arrays.copyOf(coefficients, coefficients.length);
+		for (int i = this.coefficients.length - 1; i >= 0; i--) {
+			if (this.coefficients[i] != 0) {
+				this.degree = i;
+				break;
+			}
+		}
 	}
 
 	/*
-	 * Returns the degree of this polynomial: the largest exponent whose coefficient is not 0.
+	 * Returns the degree of this polynomial: the largest exponent whose coefficient
+	 * is not 0.
 	 * The degree of the zero polynomial is 0.
 	 */
 	public int getDegree() {
-		// TODO (Question 1): implement
-		return 0;
+		return this.degree;
 	}
 
 	/*
@@ -41,13 +52,16 @@ public class Polynomial {
 	 * @pre: n >= 0
 	 */
 	public double getCoefficient(int n) {
-		// TODO (Question 1): implement
-		return 0.0;
+		if (n >= this.coefficients.length) {
+			return 0;
+		}
+		return this.coefficients[n];
 	}
 
 	/*
 	 * Sets the coefficient of x^n in this polynomial to c.
-	 * n may be larger than the degree: until now that coefficient was 0, and now it is c.
+	 * n may be larger than the degree: until now that coefficient was 0, and now it
+	 * is c.
 	 *
 	 * @pre: n >= 0
 	 */
@@ -56,7 +70,8 @@ public class Polynomial {
 	}
 
 	/*
-	 * Adds the given polynomial to this polynomial, and returns the sum as a new polynomial.
+	 * Adds the given polynomial to this polynomial, and returns the sum as a new
+	 * polynomial.
 	 *
 	 * @post: this polynomial and the given polynomial are not changed
 	 */
@@ -66,7 +81,8 @@ public class Polynomial {
 	}
 
 	/*
-	 * Multiplies this polynomial by the number a, and returns the result as a new polynomial.
+	 * Multiplies this polynomial by the number a, and returns the result as a new
+	 * polynomial.
 	 *
 	 * @post: this polynomial is not changed
 	 */
@@ -96,8 +112,10 @@ public class Polynomial {
 	}
 
 	/*
-	 * Returns true if and only if x is an extremum point (a local minimum or a local maximum)
-	 * of this polynomial, according to this test: the value of the first derivative at x
+	 * Returns true if and only if x is an extremum point (a local minimum or a
+	 * local maximum)
+	 * of this polynomial, according to this test: the value of the first derivative
+	 * at x
 	 * is 0, and the value of the second derivative at x is not 0.
 	 */
 	public boolean isExtrema(double x) {
