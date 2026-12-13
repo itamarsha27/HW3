@@ -97,8 +97,8 @@ public class Polynomial {
 	 */
 	public Polynomial adds(Polynomial polynomial) {
 		int maxDegree = Math.max(this.degree, polynomial.degree);
-		double[] addedCoefficients = new double[maxDegree+1];
-		for(int i =0; i <= maxDegree; i++){
+		double[] addedCoefficients = new double[maxDegree + 1];
+		for (int i = 0; i <= maxDegree; i++) {
 			addedCoefficients[i] = this.getCoefficient(i) + polynomial.getCoefficient(i);
 		}
 		return new Polynomial(addedCoefficients);
@@ -122,8 +122,13 @@ public class Polynomial {
 	 * Returns the value of this polynomial for the given x.
 	 */
 	public double computePolynomial(double x) {
-		// TODO (Question 4): implement
-		return 0.0;
+		double sum = 0;
+		double xPowered = 1;
+		for (int i = 0; i < this.coefficients.length; i++) {
+			sum += this.coefficients[i] * xPowered;
+			xPowered *= x;
+		}
+		return sum;
 	}
 
 	/*
@@ -134,8 +139,14 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial getFirstDerivation() {
-		// TODO (Question 5): implement
-		return null;
+		if (this.degree == 0) {
+			return new Polynomial();
+		}
+		double[] derivedCoefficients = new double[this.degree];
+		for (int i = 0; i < derivedCoefficients.length; i++) {
+			derivedCoefficients[i] = this.coefficients[i + 1] * (i+1);
+		}
+		return new Polynomial(derivedCoefficients);
 	}
 
 	/*
@@ -146,7 +157,7 @@ public class Polynomial {
 	 * is 0, and the value of the second derivative at x is not 0.
 	 */
 	public boolean isExtrema(double x) {
-		// TODO (Question 6): implement
-		return false;
+		Polynomial derivative = this.getFirstDerivation();
+		return (derivative.computePolynomial(x) == 0 && derivative.getFirstDerivation().computePolynomial(x)!=0);
 	}
 }
