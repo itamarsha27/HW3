@@ -28,12 +28,7 @@ public class Polynomial {
 	 */
 	public Polynomial(double[] coefficients) {
 		this.coefficients = Arrays.copyOf(coefficients, coefficients.length);
-		for (int i = this.coefficients.length - 1; i >= 0; i--) {
-			if (this.coefficients[i] != 0) {
-				this.degree = i;
-				break;
-			}
-		}
+		updateDegree();
 	}
 
 	/*
@@ -52,12 +47,25 @@ public class Polynomial {
 	 * @pre: n >= 0
 	 */
 	public double getCoefficient(int n) {
-		if (n >= this.coefficients.length) {
+		if (n > this.degree) {
 			return 0;
 		}
 		return this.coefficients[n];
 	}
-
+	/*
+	 * Updates the degree after changing a coefficient
+	 *
+	 * @post: degree will be right
+	 */
+	private void updateDegree() {
+		for (int i = this.coefficients.length - 1; i >= 0; i--) {
+			if (this.coefficients[i] != 0) {
+				this.degree = i;
+				return;
+			}
+		}
+		this.degree=0;
+	}
 	/*
 	 * Sets the coefficient of x^n in this polynomial to c.
 	 * n may be larger than the degree: until now that coefficient was 0, and now it
@@ -65,8 +73,19 @@ public class Polynomial {
 	 *
 	 * @pre: n >= 0
 	 */
+
 	public void setCoefficient(int n, double c) {
-		// TODO (Question 2): implement
+		if (n > this.degree) { // the array has to be expanded branch
+			double[] newCoefficients = new double[n + 1];
+			newCoefficients[n] = c;
+			for (int i = 0; i <= this.degree; i++) {
+				newCoefficients[i] = coefficients[i];
+			}
+			this.coefficients = newCoefficients;
+		} else { // the array needs to be update in a certain position branch
+			this.coefficients[n] = c;
+		}
+		updateDegree();
 	}
 
 	/*
